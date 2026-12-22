@@ -1,0 +1,17 @@
+pandas
+numpy
+datetime
+cdsapi
+pymc
+arviz
+pymc
+pytensor
+scikit-learn
+cvxpy
+xarray
+xarray_regrid
+h5py 
+geopandas
+shapely
+matplotlib
+seaborn

@@ -1,0 +1,57 @@
+{
+    "dates": {
+        "weather_start": "2022-05-15",
+        "weather_end": "2022-08-31",
+        "demand_start": "2016-01-01",
+        "demand_end": "2023-12-31"
+    },
+    "aoi": {
+        "lat_min": 36.75,
+        "lat_max": 41.25,
+        "lon_min": -84.75,
+        "lon_max": -80.25
+    },
+    "s2s_params": {
+        "origin": "ncep",
+        "model_year": "2022",
+        "time": "00:00",
+        "level_type": "single_level",
+        "variable": ["2_m_temperature"],
+        "forecast_type": "perturbed_forecast",
+        "leadtime_hour": ["312_336"],
+        "data_format": "grib"
+    },
+    "era5_params": {
+        "product_type": "reanalysis",
+        "variable": ["2m_temperature"],
+        "daily_statistic": "daily_mean",
+        "time_zone": "utc+00:00",
+        "frequency": "1_hourly"
+    },
+    "crs": {
+        "crs": "epsg:4326",
+        "CA_SPZ4": "EPSG:2228"
+    },
+    "candidate_feature_sets": {
+        "time_predicted_temperature": ["dayofweek_forecast_sin", "dayofweek_forecast_cos", "t2m_s2s"],
+        "time_weather": ["dayofweek_forecast_sin", "dayofweek_forecast_cos", "t2m_s2s_rolling", "t2m_s2s"],
+        "time_predicted_temperature_demand": ["dayofweek_forecast_sin", "dayofweek_forecast_cos", "t2m_s2s", "demand_max_date_MW"],
+        "time_weather_demand": ["dayofweek_forecast_sin", "dayofweek_forecast_cos", "t2m_s2s_rolling", "t2m_s2s", "demand_max_date_MW"]
+    },
+    "label": "demand_max_date_forecast_MW",
+    "candidate_hnn_params": {
+        "K": [10, 15],
+        "tau": [0.5, 1, 1.5]
+    },
+    "candidate_xg_boost_params": {
+        "n_estimators": [100, 300],
+        "max_depth": [2, 4],
+        "learning_rate": [0.03, 0.1],
+        "min_child_weight": [5, 15],
+        "subsample": [0.9],
+        "colsample_bytree": [1.0],
+        "reg_alpha": [0.0],
+        "reg_lambda": [1.0, 10.0]
+    },
+    "tuning_metric": "MAE" 
+}
